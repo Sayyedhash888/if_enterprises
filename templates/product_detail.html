@@ -1,0 +1,140 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}{{ product.name }} — IF Enterprises{% endblock %}
+
+{% block content %}
+
+<!-- ===== PAGE HEADER ===== -->
+<section class="page-header">
+    <div class="container">
+        <h1>{{ product.name }}</h1>
+        <ul class="breadcrumb-custom">
+            <li><a href="{% url 'core:home' %}">Home</a></li>
+            <li>/</li>
+            <li><a href="{% url 'core:catalog' %}">Catalog</a></li>
+            <li>/</li>
+            <li>{{ product.name }}</li>
+        </ul>
+    </div>
+</section>
+
+<!-- ===== PRODUCT DETAIL ===== -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-start">
+
+            <!-- Product Image -->
+            <div class="col-lg-6">
+                <div class="product-detail-img glass">
+                    {% if using_samples %}
+                    <img src="{% static product.image %}" alt="{{ product.name }}">
+                    {% else %}
+                    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-lg-6">
+                <div class="product-info glass">
+                    <span class="category-badge mb-3 d-inline-block" style="position: static;">{{ product.category }}</span>
+                    <h2>{{ product.name }}</h2>
+
+                    {% if product.discount_percent %}
+                    <span class="discount-badge d-inline-block mb-3" style="position: static; font-size: 0.9rem; padding: 0.4rem 1rem;">
+                        <i class="bi bi-lightning-fill"></i> {{ product.discount_percent }}% OFF
+                    </span>
+                    {% endif %}
+
+                    <!-- Price Section -->
+                    <div class="price-section mb-3">
+                        <div class="d-flex align-items-center gap-3 flex-wrap">
+                            <div>
+                                <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px;">MRP</span><br>
+                                <del style="color: var(--text-muted); font-size: 1.2rem;">₹{{ product.mrp }}</del>
+                            </div>
+                            <div style="width: 1px; height: 40px; background: var(--glass-border);"></div>
+                            <div>
+                                <span style="font-size: 0.8rem; color: var(--accent-light); text-transform: uppercase; letter-spacing: 1px;">Wholesale Price</span><br>
+                                <span class="wholesale-price">₹{{ product.wholesale_price }}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <hr style="border-color: var(--glass-border);">
+
+                    <!-- Details Grid -->
+                    <div class="detail-grid">
+                        <div class="detail-item">
+                            <div class="label"><i class="bi bi-scissors me-1"></i>Fabric</div>
+                            <div class="value">{{ product.fabric }}</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="label"><i class="bi bi-boxes me-1"></i>MOQ</div>
+                            <div class="value">{{ product.min_order_qty }} pcs</div>
+                        </div>
+                        <div class="detail-item">
+                            <div class="label"><i class="bi bi-archive me-1"></i>Stock</div>
+                            <div class="value">
+                                <span class="stock-status">
+                                    {% if product.stock > 50 %}
+                                    <span class="stock-dot in-stock"></span>
+                                    {% elif product.stock > 0 %}
+                                    <span class="stock-dot low-stock"></span>
+                                    {% else %}
+                                    <span class="stock-dot out-of-stock"></span>
+                                    {% endif %}
+                                    {{ product.stock }} units
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sizes -->
+                    {% if product.sizes %}
+                    <div class="mb-3">
+                        <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; display: block;">Available Sizes</span>
+                        <div class="size-tags">
+                            {% for size in product.sizes %}
+                            <span class="size-tag">{{ size }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Colors -->
+                    {% if product.colors %}
+                    <div class="mb-3">
+                        <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; display: block;">Available Colors</span>
+                        <div class="color-tags">
+                            {% for color in product.colors %}
+                            <span class="color-tag">{{ color }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Description -->
+                    {% if product.description %}
+                    <div class="mb-4">
+                        <span style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 0.5rem; display: block;">Description</span>
+                        <p style="color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem;">{{ product.description }}</p>
+                    </div>
+                    {% endif %}
+
+                    <!-- CTA Buttons -->
+                    <a href="tel:+919587996994" class="btn-glow w-100 text-center mb-3 d-block">
+                        <i class="bi bi-telephone-fill me-2"></i>Enquire Now
+                    </a>
+                    <a href="{% url 'core:catalog' %}" class="btn-outline-glow w-100 text-center d-block">
+                        <i class="bi bi-arrow-left me-2"></i>Back to Catalog
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+{% endblock %}
